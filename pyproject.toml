@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memory-agent"
+version = "0.1.0"
+description = "Persistent semantic memory for multi-agent systems"
+requires-python = ">=3.10"
+dependencies = [
+    "qdrant-client==1.12.1",
+    "litellm>=1.40.0",
+    "openai>=1.20.0",
+    "pydantic>=2.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[project.scripts]
+memory-agent = "memory_agent.main:main"
